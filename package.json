@@ -1,0 +1,16 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "shaka-player": "^4.16.60",
+    "tailwindcss": "^4.3.5"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "esbuild player.jsx --bundle --minify --outfile=public/player.js && tailwindcss -i player.css -o public/player.css --minify"
+  }
+}

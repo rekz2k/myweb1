@@ -1,0 +1,60 @@
+@import "tailwindcss/utilities" source(none);
+@source "./player.jsx";
+.deck {
+  background: #000;
+  aspect-ratio: 16/9;
+  position: relative;
+  overflow: hidden;
+  color: white;
+  border-radius: 10px;
+}
+.deck video {
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+}
+.deck button,
+.deck select {
+  background: #151519dd;
+  color: white;
+  border: 0;
+  padding: 8px;
+  min-height: 40px;
+  max-width: 135px;
+  margin: 0;
+  font: 13px system-ui;
+}
+.deck input {
+  padding: 0;
+  margin: 0;
+  accent-color: coral;
+}
+.deck button:hover {
+  background: #c43d20;
+}
+.deck:fullscreen {
+  border-radius: 0;
+}
+.deck .bar {
+  background: linear-gradient(transparent, #000e);
+  transition: opacity 0.3s;
+}
+.deck video::cue {
+  font-family: "Sinhala Sangam MN", "Noto Sans Sinhala", sans-serif;
+}
+@media (max-width: 650px) {
+  dialog {
+    padding: 7px;
+  }
+  .deck .bar {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .deck .bar > * {
+    flex-shrink: 0;
+  }
+  .deck button,
+  .deck select {
+    max-width: 100px;
+  }
+}
